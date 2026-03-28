@@ -1,0 +1,41 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_5_0.xsd"
+         version="5.0">
+
+  <!--
+    web.xml is the deployment descriptor of the web application.
+    Assignment requirements represented here:
+    - Servlet: the servlet class is registered here.
+    - RESTful: the resource-oriented URLs /products and /products/* are mapped here.
+  -->
+
+  <display-name>Java Web Application - A1 Evaluation</display-name>
+
+  <!--
+    Declares the servlet class that will work as the MVC Controller.
+    ProductServlet receives HTTP requests and coordinates the application flow.
+  -->
+  <servlet>
+    <servlet-name>ProductServlet</servlet-name>
+    <servlet-class>com.example.app.controller.ProductServlet</servlet-class>
+  </servlet>
+
+  <!-- Maps the collection route used for GET /products and POST /products. -->
+  <servlet-mapping>
+    <servlet-name>ProductServlet</servlet-name>
+    <url-pattern>/products</url-pattern>
+  </servlet-mapping>
+
+  <!-- Maps nested resource URLs such as DELETE /products/{id}. -->
+  <servlet-mapping>
+    <servlet-name>ProductServlet</servlet-name>
+    <url-pattern>/products/*</url-pattern>
+  </servlet-mapping>
+
+  <!-- Defines index.jsp as the initial page when the root URL is opened. -->
+  <welcome-file-list>
+    <welcome-file>index.jsp</welcome-file>
+  </welcome-file-list>
+</web-app>
